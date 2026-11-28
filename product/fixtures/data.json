@@ -1,0 +1,91 @@
+[
+{
+  "model": "product.product",
+  "pk": 1,
+  "fields": {
+    "name": "Мышка Aula 67",
+    "category": "Gadgets",
+    "description": "Gaming mouse",
+    "image": "product/2026/11/images.jpg"
+  }
+},
+{
+  "model": "product.product",
+  "pk": 2,
+  "fields": {
+    "name": "Aula mouse Jacart",
+    "category": "Gadgets",
+    "description": "Gaming mouse",
+    "image": "product/2026/11/images_1.jpg"
+  }
+},
+{
+  "model": "product.product",
+  "pk": 3,
+  "fields": {
+    "name": "Keyboard Aula 75",
+    "category": "Gadgets",
+    "description": "Gaming keyboard",
+    "image": "product/2026/11/images_2.jpg"
+  }
+},
+{
+  "model": "product.product",
+  "pk": 4,
+  "fields": {
+    "name": "HK417",
+    "category": "Guns",
+    "description": "Full Auto rifle 5,56",
+    "image": "product/2026/11/images_3.jpg"
+  }
+},
+{
+  "model": "product.product",
+  "pk": 5,
+  "fields": {
+    "name": "MK14",
+    "category": "Guns",
+    "description": "Full Auto Sniper Rifle 7.62",
+    "image": "product/2026/11/images_4.jpg"
+  }
+},
+{
+  "model": "product.review",
+  "pk": 1,
+  "fields": {
+    "author": 1,
+    "product": 4,
+    "review_text": "10 headshots of 10",
+    "rate": 5,
+    "is_moderated": true,
+    "created_at": "2026-11-28T06:25:08.072Z",
+    "updated_at": "2026-11-28T06:25:08.073Z"
+  }
+},
+{
+  "model": "product.review",
+  "pk": 2,
+  "fields": {
+    "author": 1,
+    "product": 2,
+    "review_text": "Красивая мышка, быстрая удобная",
+    "rate": 4,
+    "is_moderated": false,
+    "created_at": "2026-11-28T06:25:31.862Z",
+    "updated_at": "2026-11-28T06:25:31.862Z"
+  }
+},
+{
+  "model": "product.review",
+  "pk": 3,
+  "fields": {
+    "author": 1,
+    "product": 2,
+    "review_text": "Хорошая мышка",
+    "rate": 5,
+    "is_moderated": true,
+    "created_at": "2026-11-28T06:25:49.042Z",
+    "updated_at": "2026-11-28T06:25:49.042Z"
+  }
+}
+]
