@@ -1,0 +1,6 @@
+{% load static %}
+{% if product.image %}
+    <img src="{{ product.image.url }}" class="{{ css_class }}" alt="{{ product.name }}" style="object-fit: contain; height: {{ height|default:'200px' }};">
+{% else %}
+    <img src="{% static 'product/no-image.svg' %}" class="{{ css_class }}" alt="Нет фото" style="object-fit: contain; height: {{ height|default:'200px' }};">
+{% endif %}

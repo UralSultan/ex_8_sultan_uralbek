@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление — Отзовик{% endblock %}
+
+{% block content %}
+    <h1 class="h3 mb-3">Удалить товар «{{ product.name }}»?</h1>
+    <p>Вместе с товаром будут удалены все его отзывы ({{ product.reviews.count }}).</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Да, удалить</button>
+        <a href="{{ product.get_absolute_url }}" class="btn btn-link">Отмена</a>
+    </form>
+{% endblock %}

@@ -46,3 +46,4 @@ local_settings.py
 .DS_Store
 Thumbs.db
 db.sqlite3
+.claude

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#e9ecef"/>
+  <g fill="none" stroke="#adb5bd" stroke-width="8" stroke-linejoin="round">
+    <rect x="130" y="85" width="140" height="110" rx="10"/>
+    <circle cx="170" cy="120" r="12"/>
+    <path d="M140 185 l40 -40 l30 30 l20 -20 l30 30"/>
+  </g>
+  <text x="200" y="240" font-family="Arial, sans-serif" font-size="22" fill="#6c757d" text-anchor="middle">Нет фото</text>
+</svg>

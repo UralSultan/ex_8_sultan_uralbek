@@ -1,6 +1,7 @@
 from django.db import models
 from django.conf import settings
 from django.core.validators import MinValueValidator, MaxValueValidator
+from django.urls import reverse
 
 
 class Product(models.Model):
@@ -17,10 +18,13 @@ class Product(models.Model):
     name = models.CharField('Товар', max_length=50)
     category = models.CharField(max_length=10, choices=CATEGORY_CHOICES, verbose_name='Категория')
     description = models.TextField('Описание', null=True, blank=True)
-    image = models.ImageField(upload_to='product/%Y/%m', null=True, blank=True, default='product/default.jpg')
+    image = models.ImageField('Картинка', upload_to='product/%Y/%m', null=True, blank=True)
 
     def __str__(self):
         return self.name
+
+    def get_absolute_url(self):
+        return reverse('product:detail', kwargs={'pk': self.pk})
 
 
 class Review(models.Model):
