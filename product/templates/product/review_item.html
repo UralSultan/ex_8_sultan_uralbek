@@ -2,8 +2,11 @@
     <div class="card-body">
         <div class="d-flex justify-content-between flex-wrap gap-2">
             <div>
-                <strong>{{ review.author.get_full_name|default:review.author.username }}</strong>
+                <a href="{% url 'accounts:detail' review.author.pk %}" class="fw-bold text-decoration-none">{{ review.author.get_full_name|default:review.author.username }}</a>
                 {% if review.author.email %}<span class="text-muted small ms-1">{{ review.author.email }}</span>{% endif %}
+                {% if show_product %}
+                    <div class="small">Товар: <a href="{{ review.product.get_absolute_url }}">{{ review.product.name }}</a></div>
+                {% endif %}
             </div>
             <div>
                 {% include 'product/stars.html' with rate=review.rate %}

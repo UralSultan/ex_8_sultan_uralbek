@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ profile_user.username }} — Отзовик{% endblock %}
+
+{% block content %}
+    <div class="card mb-4 col-lg-6">
+        <div class="card-body">
+            <h1 class="h3 card-title">{{ profile_user.username }}</h1>
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Логин</dt>
+                <dd class="col-sm-8">{{ profile_user.username }}</dd>
+                <dt class="col-sm-4">Имя</dt>
+                <dd class="col-sm-8">{{ profile_user.get_full_name|default:'—' }}</dd>
+                <dt class="col-sm-4">Email</dt>
+                <dd class="col-sm-8">{{ profile_user.email|default:'—' }}</dd>
+            </dl>
+            {% if user == profile_user %}
+                <div class="d-flex gap-2 mt-3">
+                    <a href="{% url 'accounts:update' %}" class="btn btn-outline-primary btn-sm">Редактировать данные</a>
+                    <a href="{% url 'accounts:password_change' %}" class="btn btn-outline-secondary btn-sm">Сменить пароль</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <h2 class="h4 mb-3">Отзывы</h2>
+    {% for review in reviews %}
+        {% include 'product/review_item.html' with show_product=True %}
+    {% empty %}
+        <p class="text-muted">Отзывов пока нет.</p>
+    {% endfor %}
+{% endblock %}
