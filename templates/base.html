@@ -11,15 +11,33 @@
 <nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
     <div class="container">
         <a class="navbar-brand" href="{% url 'product:list' %}">Отзовик</a>
-        <ul class="navbar-nav ms-auto">
+        <ul class="navbar-nav ms-auto align-items-center">
             <li class="nav-item">
                 <a class="nav-link" href="{% url 'product:create' %}">Добавить товар</a>
             </li>
+            {% if user.is_authenticated %}
+                <li class="nav-item">
+                    <span class="nav-link text-white">{{ user.username }}</span>
+                </li>
+                <li class="nav-item">
+                    <form method="post" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-link nav-link">Выйти</button>
+                    </form>
+                </li>
+            {% else %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'accounts:login' %}?next={{ request.path }}">Войти</a>
+                </li>
+            {% endif %}
         </ul>
     </div>
 </nav>
 
 <main class="container mb-5">
+    {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">{{ message }}</div>
+    {% endfor %}
     {% block content %}{% endblock %}
 </main>
 </body>

@@ -16,6 +16,12 @@
                     <div class="card-body">
                         <h2 class="h5 card-title">{{ product.name }}</h2>
                         <span class="badge text-bg-secondary">{{ product.get_category_display }}</span>
+                        {% with avg=product.get_avg_rate %}
+                            <div class="mt-2">
+                                {% include 'product/stars.html' with rate=avg %}
+                                <span class="small text-muted ms-1">{{ avg }}</span>
+                            </div>
+                        {% endwith %}
                     </div>
                     <div class="card-footer bg-transparent">
                         <a href="{{ product.get_absolute_url }}" class="btn btn-outline-primary btn-sm">Подробнее</a>

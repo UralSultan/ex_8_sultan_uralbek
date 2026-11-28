@@ -1,4 +1,5 @@
 from django.db import models
+from django.db.models import Avg
 from django.conf import settings
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.urls import reverse
@@ -26,14 +27,24 @@ class Product(models.Model):
     def get_absolute_url(self):
         return reverse('product:detail', kwargs={'pk': self.pk})
 
+    def get_avg_rate(self):
+        avg = self.reviews.filter(is_moderated=True).aggregate(avg=Avg('rate'))['avg']
+        return round(avg or 0, 1)
+
 
 class Review(models.Model):
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='reviews',
                                verbose_name='Автор')
-    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='reviews')
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='reviews', verbose_name='Товар')
     review_text = models.TextField(verbose_name='Текст отзыва')
-    rate = models.IntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)])
-    is_moderated = models.BooleanField(default=False)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    rate = models.IntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)], verbose_name='Оценка')
+    is_moderated = models.BooleanField(default=False, verbose_name='Промодерирован')
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата создания')
+    updated_at = models.DateTimeField(auto_now=True, verbose_name='Дата редактирования')
+
+    class Meta:
+        ordering = ('-created_at',)
+
+    def __str__(self):
+        return f'{self.author} — {self.product}'
 
