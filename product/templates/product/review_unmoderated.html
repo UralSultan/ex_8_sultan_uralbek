@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Отзывы на модерацию — Отзовик{% endblock %}
+
+{% block content %}
+    <h1 class="h3 mb-3">Отзывы на модерацию</h1>
+
+    {% for review in reviews %}
+        {% include 'product/review_item.html' with show_product=True %}
+    {% empty %}
+        <p class="text-muted">Непромодерированных отзывов нет.</p>
+    {% endfor %}
+{% endblock %}

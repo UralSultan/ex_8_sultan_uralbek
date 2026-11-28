@@ -21,9 +21,16 @@
     <div class="container">
         <a class="navbar-brand" href="{% url 'product:list' %}">Отзовик</a>
         <ul class="navbar-nav ms-auto align-items-center">
-            <li class="nav-item">
-                <a class="nav-link" href="{% url 'product:create' %}">Добавить товар</a>
-            </li>
+            {% if perms.product.add_product %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'product:create' %}">Добавить товар</a>
+                </li>
+            {% endif %}
+            {% if perms.product.change_review %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'product:review_unmoderated' %}">Модерация</a>
+                </li>
+            {% endif %}
             {% if user.is_authenticated %}
                 <li class="nav-item">
                     <a class="nav-link text-white" href="{% url 'accounts:detail' user.pk %}">{{ user.username }}</a>

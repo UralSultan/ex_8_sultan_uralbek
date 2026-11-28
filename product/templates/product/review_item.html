@@ -19,12 +19,14 @@
         <p class="card-text mt-2 mb-2">{{ review.review_text|linebreaksbr }}</p>
         <div class="d-flex justify-content-between align-items-center">
             <small class="text-muted">{{ review.created_at|date:'d.m.Y H:i' }}</small>
-            {% if user == review.author or perms.product.change_review %}
-                <div class="d-flex gap-2">
+            <div class="d-flex gap-2">
+                {% if review.author == request.user or perms.product.change_review %}
                     <a href="{% url 'product:review_update' review.pk %}" class="btn btn-outline-primary btn-sm">Редактировать</a>
+                {% endif %}
+                {% if review.author == request.user or perms.product.delete_review %}
                     <a href="{% url 'product:review_delete' review.pk %}" class="btn btn-outline-danger btn-sm">Удалить</a>
-                </div>
-            {% endif %}
+                {% endif %}
+            </div>
         </div>
     </div>
 </div>

@@ -5,7 +5,6 @@ from django.contrib.auth.models import User
 from django.contrib.auth.views import PasswordChangeView
 from django.urls import reverse
 from django.views.generic import CreateView, DetailView, UpdateView
-from product.views import is_moderator
 from .forms import RegisterForm, UserUpdateForm
 
 
@@ -32,7 +31,7 @@ class UserDetailView(DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         reviews = self.object.reviews.select_related('product', 'author')
-        if self.request.user != self.object and not is_moderator(self.request.user):
+        if self.request.user != self.object and not self.request.user.has_perm('product.change_review'):
             reviews = reviews.filter(is_moderated=True)
         context['reviews'] = reviews
         return context

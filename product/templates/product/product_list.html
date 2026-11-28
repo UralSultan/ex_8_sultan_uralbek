@@ -5,7 +5,9 @@
 {% block content %}
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h3 mb-0">Товары</h1>
-        <a href="{% url 'product:create' %}" class="btn btn-primary">Добавить товар</a>
+        {% if perms.product.add_product %}
+            <a href="{% url 'product:create' %}" class="btn btn-primary">Добавить товар</a>
+        {% endif %}
     </div>
 
     <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">

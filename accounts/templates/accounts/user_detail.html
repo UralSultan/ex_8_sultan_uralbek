@@ -14,7 +14,7 @@
                 <dt class="col-sm-4">Email</dt>
                 <dd class="col-sm-8">{{ profile_user.email|default:'—' }}</dd>
             </dl>
-            {% if user == profile_user %}
+            {% if profile_user == request.user %}
                 <div class="d-flex gap-2 mt-3">
                     <a href="{% url 'accounts:update' %}" class="btn btn-outline-primary btn-sm">Редактировать данные</a>
                     <a href="{% url 'accounts:password_change' %}" class="btn btn-outline-secondary btn-sm">Сменить пароль</a>
